@@ -7,6 +7,7 @@ Reusable skills for [Claude Code](https://docs.anthropic.com/en/docs/claude-code
 | Skill | Trigger | Description |
 |-------|---------|-------------|
 | [architecture-diagram](architecture-diagram/) | `/architecture-diagram` | Generate Mermaid architecture diagrams by analyzing any codebase |
+| [criteria-mockup](criteria-mockup/) | `/criteria-mockup` | Acceptance criteria beside a clickable mockup with comment pins, before any UI build |
 | [decision-crucible](decision-crucible/) | `/decide` | Multi-framework decision-making with adversarial reasoning passes |
 | [first-principles](first-principles/) | `/first-principles` | First principles deconstructor for decisions, problems, and stuck situations |
 | [security-audit](security-audit/) | `/security-audit` | Comprehensive security audit for any codebase (OWASP, deps, secrets, AI code) |
@@ -14,8 +15,15 @@ Reusable skills for [Claude Code](https://docs.anthropic.com/en/docs/claude-code
 
 ## Usage
 
-1. Clone this repo (or symlink individual skills) into your Claude Code skills directory
-2. Invoke any skill with its trigger command in Claude Code
+To install one skill, clone the repo once and link the skill folder into your Claude Code skills folder:
+
+```
+git clone https://github.com/henryjrobinson/claude-skills-public.git ~/claude-skills-public
+mkdir -p ~/.claude/skills
+ln -s ~/claude-skills-public/criteria-mockup ~/.claude/skills/criteria-mockup
+```
+
+Start a new Claude Code session, then type the skill's trigger (for example `/criteria-mockup`). To update later, run `git -C ~/claude-skills-public pull`.
 
 ## License
 

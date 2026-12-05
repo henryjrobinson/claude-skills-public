@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- REPLACE: a specific title that names the screen and the date. -->
+<title>Support inbox screen: mockup for comments (2026-01-01)</title>
+<!-- REPLACE: pick an emoji so this tab is easy to find. -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
+<style>
+/* REPLACE the token values with the target app's own design tokens, so the
+   mockup looks like the real screen. Flat fills only. */
+:root{
+  --app:#0a0a0d; --card:#131318; --inset:#1c1c23; --line:#1e1e24; --raised:#26262e;
+  --ink:#e4e4e7; --ink2:#a1a1aa; --muted:#71717a;
+  --brand:#2dd4bf; --brand2:#5eead4; --brandchip:#2dd4bf22; --onbrand:#04201c;
+  --ok:#34d399; --okwash:#052e1633; --warn:#fbbf24; --warnwash:#451a0333; --warnline:#78350f55;
+  --bad:#fca5a5; --badwash:#450a0a33; --badline:#7f1d1d55;
+  --req:#c4b5fd; --reqwash:#4c1d9533; --onreq:#1b1030;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--app);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:1500px;margin:0 auto;padding:20px 20px 60px}
+.top h1{font-size:22px;margin:0 0 4px}
+.top p{color:var(--ink2);margin:0 0 6px;max-width:900px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.chip{font-size:12px;border:1px solid var(--line);background:var(--card);padding:3px 9px;border-radius:20px;color:var(--ink2)}
+
+/* Page layout: criteria + comments on the left, the mockup on the right. */
+.cols > *{min-width:0}
+.cols{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:20px;align-items:start}
+@media (max-width:980px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel h2{font-size:15px;margin:0 0 8px}
+.panel h3{font-size:13px;margin:16px 0 6px;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.left{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+@media (max-width:980px){.left{position:static;max-height:none}}
+ol.ac{padding-left:22px;margin:6px 0}
+ol.ac li{margin:0 0 7px}
+
+/* Provenance tags: who each criterion came from. */
+.tag{font-size:11px;padding:1px 6px;border-radius:5px;margin-left:4px;white-space:nowrap}
+.t-you{background:var(--brandchip);color:var(--brand2)}
+.t-inf{background:var(--inset);color:var(--ink2)}
+.t-lean{background:var(--reqwash);color:var(--req)}
+.legend{font-size:12.5px;color:var(--ink2);margin:4px 0 0}
+
+/* Pins: one letter per design area. A pin links to the comment box with the same letter. */
+.pinref{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:10px;background:var(--req);color:var(--onreq);font-size:11px;font-weight:700;padding:0 5px;cursor:pointer;border:0;vertical-align:1px}
+.pin{position:absolute;transform:translate(-50%,-50%);z-index:3;box-shadow:0 0 0 3px var(--app)}
+.rel{position:relative}
+
+/* Comment boxes. */
+.c-item{border-top:1px solid var(--line);padding:10px 0}
+.c-item label{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;margin-bottom:6px}
+.c-item .q{font-weight:400;color:var(--ink2);font-size:12.5px;margin:0 0 6px}
+textarea{width:100%;min-height:58px;resize:vertical;background:var(--inset);color:var(--ink);border:1px solid var(--raised);border-radius:8px;padding:8px;font:inherit;font-size:13px}
+textarea:focus,.c-item.flash textarea{outline:2px solid var(--req);border-color:transparent}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button.act{background:var(--brand);color:var(--onbrand);border:0;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer;font-size:13px}
+button.ghost{background:transparent;color:var(--ink2);border:1px solid var(--raised);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:13px}
+#status{font-size:12.5px;color:var(--ok);min-height:18px;margin-top:6px}
+
+/* The mockup frame. It is a CSS container, so the width buttons reflow the
+   mockup like a real phone or tablet would, inside a laptop window. */
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.widths{display:flex;gap:6px}
+.widths button{background:var(--inset);color:var(--ink2);border:1px solid var(--raised);border-radius:7px;padding:5px 10px;font-size:12.5px;cursor:pointer}
+.widths button[aria-pressed=true]{background:var(--brandchip);color:var(--brand2);border-color:var(--brand)}
+.example{font-size:12px;color:var(--warn);background:var(--warnwash);border:1px solid var(--warnline);padding:3px 9px;border-radius:6px}
+.stage{background:#060608;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto}
+.frame{container-type:inline-size;margin:0 auto;background:var(--app);border:1px solid var(--raised);border-radius:10px;transition:width .2s;overflow:hidden}
+.screen{padding:18px 22px 28px;position:relative}
+@container (max-width:600px){.screen{padding:14px 12px 22px}}
+
+/* ---- Mockup components. REPLACE or extend to match the target app. ---- */
+.a-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.a-head h1{font-size:22px;margin:0}
+.a-head p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;border-radius:8px;padding:6px 11px;border:1px solid var(--raised);background:var(--inset);color:var(--ink);white-space:nowrap}
+.btn.primary{background:var(--brand);color:var(--onbrand);border-color:var(--brand);font-weight:600}
+.btn.quiet{background:transparent;color:var(--ink2)}
+@container (max-width:600px){.btn{min-height:40px}}
+.attn{margin:14px 0 0;display:flex;gap:10px;align-items:flex-start;background:var(--badwash);border:1px solid var(--badline);border-radius:10px;padding:10px 12px;font-size:13px}
+.attn b{color:var(--bad)}
+.attn a{cursor:pointer;text-decoration:none;border-bottom:1px dashed var(--brand)}
+.tabs{display:flex;gap:2px;margin:16px 0 0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tab{background:none;border:0;color:var(--ink2);padding:10px 12px;font-size:13.5px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;gap:6px;align-items:center}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--brand);font-weight:600}
+.count{font-size:11.5px;border-radius:9px;padding:0 7px;line-height:18px;background:var(--badwash);color:var(--bad);border:1px solid var(--badline)}
+.tabpanel{display:none;padding-top:14px}
+.tabpanel.on{display:block}
+.sec{margin:0 0 18px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 6px}
+.sec-h h4{display:flex;gap:7px;align-items:center;margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.sec-h .aside{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .main{min-width:0}
+.row .t{font-size:13.5px;overflow-wrap:anywhere}
+.row .s{font-size:12px;color:var(--muted)}
+.row .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:none}
+@container (max-width:600px){.row{flex-direction:column;align-items:stretch}.row .acts{justify-content:flex-start}}
+.pill{font-size:11px;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.p-ok{background:var(--okwash);color:var(--ok)}
+.p-bad{background:var(--badwash);color:var(--bad)}
+.wait-long{color:var(--warn)}
+.fold{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.fold:first-child{border-top:0}
+.more{display:block;text-align:center;font-size:12.5px;padding:9px;border-top:1px solid var(--line);color:var(--brand);text-decoration:none}
+</style>
+</head>
+<body>
+<!-- REPLACE data-slug: it names the autosave keys and the downloaded file. -->
+<div class="wrap" data-slug="support-inbox-mockup-2026-01-01">
+
+<div class="top">
+  <h1>Support inbox screen: a mockup to comment on</h1>
+  <p>On the left are the acceptance criteria. On the right is the page I have in mind, clickable. Each purple pin on the mockup matches a comment box at the bottom left. Click a pin to jump to its box. Write what you like and what you would change, then press "Copy all comments" and paste the result into the chat.</p>
+  <p>The names and numbers in the mockup are example data. They are not read from production.</p>
+</div>
+<div class="chips">
+  <span class="chip">2026-01-01</span>
+  <span class="chip">Example project</span>
+  <span class="chip">Comments autosave in this browser</span>
+</div>
+
+<div class="cols">
+
+<!-- ================= LEFT: story, criteria, checks, comments ================= -->
+<aside class="panel left" aria-label="Acceptance criteria and comments">
+  <h2>The user story</h2>
+  <p style="margin:0 0 6px">As a support lead, I want to see which tickets need me first, so that nothing urgent waits.</p>
+  <p class="legend"><span class="tag t-you">you said</span> came from your messages. <span class="tag t-inf">inferred</span> keeps what the product does today. <span class="tag t-lean">my lean</span> is a design choice I made in the mockup and you have not approved.</p>
+
+  <h3>Acceptance criteria</h3>
+  <ol class="ac">
+    <li>The screen has two tabs: Open and Done. It opens on Open. <span class="tag t-you">you said</span> <button class="pinref" data-go="B">B</button></li>
+    <li>Open lists tickets oldest first. A ticket that has waited over 4 hours shows in amber. <span class="tag t-lean">my lean</span> <button class="pinref" data-go="C">C</button></li>
+    <li>Done folds routine auto-closed tickets into one line per type. <span class="tag t-lean">my lean</span> <button class="pinref" data-go="D">D</button></li>
+    <li>When a ticket breaks its deadline, one red line above the tabs names it. When nothing is late, the line is not there. <span class="tag t-lean">my lean</span> <button class="pinref" data-go="A">A</button></li>
+    <li>The screen works at 390, 768 and 1280 pixels wide. <span class="tag t-inf">inferred</span></li>
+  </ol>
+
+  <h3>How we check it works</h3>
+  <ol class="ac">
+    <li>The five-second check: you open the screen cold and say what needs you. If you cannot, it fails. <span class="tag t-lean">my lean</span></li>
+    <li>A test checks that Open is sorted oldest first. <span class="tag t-inf">inferred</span></li>
+  </ol>
+
+  <h3>Your comments</h3>
+  <div id="comments"></div>
+  <div class="btnrow">
+    <button class="act" id="copy">Copy all comments</button>
+    <button class="ghost" id="dl">Download</button>
+    <button class="ghost" id="reset">Clear all</button>
+  </div>
+  <div id="status" role="status"></div>
+</aside>
+
+<!-- ================= RIGHT: the mockup ================= -->
+<section aria-label="Mockup">
+  <div class="mhead">
+    <div class="widths" role="group" aria-label="Screen width">
+      <button data-w="390">Phone 390</button>
+      <button data-w="768">Tablet 768</button>
+      <button data-w="1060" aria-pressed="true">Laptop</button>
+    </div>
+    <span class="example">Example data, not live</span>
+  </div>
+
+  <div class="stage">
+  <div class="frame" id="frame" style="width:min(1060px, 100%)">
+  <div class="screen">
+
+    <header class="a-head">
+      <div><h1>Support inbox</h1><p>What needs you, oldest first.</p></div>
+      <span class="btn primary">New ticket</span>
+    </header>
+
+    <!-- A pin on a block: wrap the block in .rel and place the pin at its left edge. -->
+    <div class="rel">
+      <button class="pinref pin" data-go="A" style="left:0;top:28px">A</button>
+      <div class="attn" role="alert"><div><b>Late:</b> ticket #1042 passed its 24-hour deadline. <a data-tab="open">See Open</a></div></div>
+    </div>
+
+    <div class="rel">
+      <button class="pinref pin" data-go="B" style="left:0;top:36px">B</button>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="open" aria-selected="true">Open <span class="count">3</span></button>
+        <button class="tab" role="tab" data-tab="done">Done</button>
+      </div>
+    </div>
+
+    <div class="tabpanel on" id="p-open" role="tabpanel">
+      <div class="sec">
+        <!-- A pin on a section: put it inside the heading, so it never covers text. -->
+        <div class="sec-h"><h4><button class="pinref" data-go="C">C</button> Waiting for you (3)</h4><span class="aside">Oldest first</span></div>
+        <div class="card">
+          <div class="row"><div class="main"><div class="t">#1042 Refund not received</div><div class="s"><span class="wait-long">waiting 26 h</span> · priority high</div></div><div class="acts"><span class="btn primary">Reply</span><span class="btn quiet">Assign</span></div></div>
+          <div class="row"><div class="main"><div class="t">#1057 Cannot reset password</div><div class="s"><span class="wait-long">waiting 5 h</span></div></div><div class="acts"><span class="btn">Reply</span></div></div>
+          <div class="row"><div class="main"><div class="t">#1063 Invoice shows the wrong address</div><div class="s">waiting 40 min</div></div><div class="acts"><span class="btn">Reply</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="p-done" role="tabpanel">
+      <div class="sec">
+        <div class="sec-h"><h4><button class="pinref" data-go="D">D</button> Closed, last 24 hours</h4><span class="aside">58 closed</span></div>
+        <div class="card">
+          <div class="fold"><span>Auto-closed after no reply ×41</span><span class="pill p-ok">routine</span></div>
+          <div class="row"><div class="main"><div class="t">#1031 Shipping delay</div><div class="s">Closed by you 3 h ago</div></div><div class="acts"><span class="pill p-ok">solved</span></div></div>
+          <a class="more" href="#" onclick="return false">Show all 58</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  </div>
+  </div>
+</section>
+</div>
+</div>
+
+<script>
+// REPLACE: one entry per pin, plus 'Z' for overall comments.
+// [pin letter, area name, one pointed question about that area]
+const COMMENTS = [
+  ['A', 'The late-ticket line', 'Should it exist? What counts as late enough to earn a red line?'],
+  ['B', 'The tabs and the count', 'Right tabs? Should the count mean "needs you now" or "everything in the tab"?'],
+  ['C', 'Waiting for you', 'Oldest first with wait times. Is that the order you work in?'],
+  ['D', 'Done', 'Routine auto-closes folded into one line. Is that the right cut?'],
+  ['Z', 'Overall and the criteria', 'Anything about the page as a whole, or any criterion on the left you would change.'],
+];
+
+// Nothing below needs to change.
+const slug = document.querySelector('[data-slug]').dataset.slug;
+function setStatus(msg, bad) { const s = document.getElementById('status'); s.textContent = msg; s.style.color = bad ? 'var(--bad)' : 'var(--ok)'; }
+const store = (k, v) => { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { setStatus('Autosave is off in this browser: ' + e.message, true); } };
+const load = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { setStatus('Autosave is off in this browser: ' + e.message, true); return ''; } };
+
+const box = document.getElementById('comments');
+for (const [id, title, q] of COMMENTS) {
+  const d = document.createElement('div');
+  d.className = 'c-item'; d.id = 'c-' + id;
+  d.innerHTML = `<label for="t-${id}"><span class="pinref">${id === 'Z' ? '★' : id}</span>${title}</label><p class="q">${q}</p><textarea id="t-${id}"></textarea>`;
+  box.appendChild(d);
+  const t = d.querySelector('textarea');
+  t.value = load(`${slug}:${id}`);
+  t.addEventListener('input', () => store(`${slug}:${id}`, t.value));
+}
+
+// A pin with no comment box is a template mistake: say so on the page.
+document.querySelectorAll('[data-go]').forEach(p => {
+  const item = document.getElementById('c-' + p.dataset.go);
+  if (!item) { setStatus(`Pin ${p.dataset.go} has no comment box. Add it to COMMENTS.`, true); return; }
+  p.addEventListener('click', () => {
+    item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    item.classList.add('flash'); item.querySelector('textarea').focus({ preventScroll: true });
+    setTimeout(() => item.classList.remove('flash'), 1200);
+  });
+});
+
+function showTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === name));
+  document.querySelectorAll('.tabpanel').forEach(p => p.classList.toggle('on', p.id === 'p-' + name));
+}
+document.querySelectorAll('[data-tab]').forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab)));
+
+document.querySelectorAll('.widths button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.widths button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.getElementById('frame').style.width = `min(${b.dataset.w}px, 100%)`;
+}));
+
+function collect() {
+  const title = document.querySelector('.top h1').textContent;
+  const lines = [title + ': comments', ''];
+  let n = 0;
+  for (const [id, area] of COMMENTS) {
+    const v = document.getElementById('t-' + id).value.trim();
+    if (!v) continue;
+    n++; lines.push(`[${id === 'Z' ? 'Overall' : id}] ${area}`, v, '');
+  }
+  if (!n) lines.push('(No comments written. Everything looks right as drawn.)');
+  return lines.join('\n');
+}
+document.getElementById('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(collect()); setStatus('Copied. Paste it into the chat.'); }
+  catch (e) { setStatus('Copy failed (' + e.message + '). Use Download instead.', true); }
+});
+document.getElementById('dl').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([collect()], { type: 'text/plain' }));
+  a.download = slug + '-comments.txt'; a.click();
+  setStatus('Downloaded ' + slug + '-comments.txt');
+});
+document.getElementById('reset').addEventListener('click', () => {
+  for (const [id] of COMMENTS) { document.getElementById('t-' + id).value = ''; store(`${slug}:${id}`); }
+  setStatus('Cleared.');
+});
+</script>
+</body>
+</html>
